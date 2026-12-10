@@ -1,36 +1,37 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Daymark
 
-## Getting Started
+A personalized daily-games hub. *A little sharper, every day.*
 
-First, run the development server:
+A launchpad for the daily puzzle games I play, with per-game "played today"
+tracking and streaks, a live "On this day" fact, and a true/false trivia card.
+
+## Develop
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev      # http://localhost:3000
+npm run build    # production build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Customize
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- **Games** — edit `src/data/games.ts`. Each game has a stable `id` (used for
+  progress tracking, never change it), a `category`, and an official `url`.
+  Card previews are pulled from each site's Open Graph image automatically.
+- **Categories** — `CATEGORIES` in the same file.
+- **Name, brand, slogan** — `src/data/config.ts`.
+- **True/false fallback statements** — `src/data/trivia.ts` (used when the
+  Open Trivia DB API is unavailable).
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## How the hero data works
 
-## Learn More
+- `GET /api/onthisday` — one real event for today from the Wikimedia feed.
+- `GET /api/trueorfalse` — a statement from Open Trivia DB, static fallback.
+- `GET /api/preview?url=…` — the Open Graph image for a game card.
 
-To learn more about Next.js, take a look at the following resources:
+Progress (played-today, streaks) is stored per-device in `localStorage`.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Deploy
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Hosted on Vercel. The app uses server routes, so it needs a Node runtime
+(not a static export). Pushing to the connected Git branch triggers a deploy.

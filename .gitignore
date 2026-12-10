@@ -39,3 +39,7 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Brand source art and screenshots (kept locally, not in repo)
+/*.png
+/Daymark Brand Lockup.png
